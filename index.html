@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miki Musubi — Coming Soon 🌸</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍙</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #1a1208;
+      --paper:  #faf6ee;
+      --rice:   #f5f0e5;
+      --nori:   #2a3324;
+      --umami:  #8b3a2a;
+      --miso:   #c8893e;
+      --blush:  #e8b4a0;
+      --salt:   #e4dccf;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      min-height: 100svh;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, #e8c4a022 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, #8b3a2a10 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .bg-emoji {
+      position: absolute;
+      font-size: clamp(16rem, 40vw, 28rem);
+      opacity: 0.04;
+      user-select: none;
+      pointer-events: none;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      line-height: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--umami);
+      margin-bottom: 1.8rem;
+      position: relative;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .logo-block {
+      position: relative;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+
+    h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(4rem, 14vw, 9rem);
+      font-weight: 800;
+      line-height: 0.88;
+      color: var(--nori);
+      letter-spacing: -0.02em;
+    }
+    h1 .sub {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.28em;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--umami);
+      margin-top: 0.6em;
+    }
+
+    /* ── MISSION BOX ── */
+    .mission {
+      position: relative;
+      margin: 3rem auto 0;
+      max-width: 520px;
+      width: 100%;
+      background: var(--nori);
+      color: var(--salt);
+      padding: 2.5rem 3rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .mission-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--miso);
+      margin-bottom: 1.2rem;
+    }
+
+    .mission-text {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 1.6rem;
+    }
+    .mission-text .ja {
+      display: block;
+      font-size: 0.78em;
+      font-weight: 400;
+      opacity: 0.65;
+      margin-top: 0.3em;
+    }
+
+    .progress-numbers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      opacity: 0.55;
+      margin-bottom: 0.5rem;
+    }
+    .progress-bar-bg {
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 14%;
+      background: linear-gradient(to right, var(--miso), var(--blush));
+      border-radius: 2px;
+    }
+    .progress-caption {
+      font-size: 0.68rem;
+      opacity: 0.45;
+      letter-spacing: 0.1em;
+      margin-top: 0.6rem;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 2rem;
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      color: var(--salt);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.8rem;
+      transition: background 0.25s, border-color 0.25s, transform 0.2s;
+    }
+    .ig-link:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: var(--miso);
+      transform: translateY(-2px);
+    }
+    .ig-link svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+
+    /* ── FLAVORS ── */
+    .flavors {
+      padding: 6rem 2rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--umami);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 600;
+      color: var(--nori);
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+    .section-sub {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #6a5c48;
+      margin-bottom: 3.5rem;
+      font-style: italic;
+    }
+
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--salt);
+    }
+
+    .flavor-card {
+      background: var(--rice);
+      padding: 2.2rem 1.8rem;
+      transition: background 0.22s;
+    }
+    .flavor-card:hover { background: #fff; }
+
+    .flavor-icon { font-size: 2rem; line-height: 1; margin-bottom: 1rem; }
+    .flavor-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--nori);
+      margin-bottom: 0.4rem;
+    }
+    .flavor-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #6a5c48;
+      line-height: 1.65;
+    }
+    .flavor-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--umami);
+      border: 1px solid var(--blush);
+      padding: 0.2rem 0.5rem;
+    }
+
+    /* ── PROMISE ── */
+    .promise {
+      background: var(--nori);
+      color: var(--salt);
+      padding: 5rem 3rem;
+      text-align: center;
+    }
+    .promise .section-eyebrow { color: var(--miso); }
+    .promise .section-title { color: var(--salt); margin-bottom: 1.5rem; }
+    .promise p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      max-width: 46ch;
+      margin: 0 auto 2.5rem;
+      opacity: 0.7;
+    }
+    .pills {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--miso);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,240,232,0.4);
+      padding: 2.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(245,240,232,0.7);
+      letter-spacing: 0.06em;
+    }
+    .footer-copy { font-size: 0.7rem; letter-spacing: 0.08em; }
+    footer a { color: var(--miso); text-decoration: none; }
+    footer a:hover { color: var(--blush); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 4rem 1.5rem; }
+      .mission { padding: 2rem 1.5rem; }
+      .flavor-grid { grid-template-columns: 1fr 1fr; }
+      .promise { padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 400px) {
+      .flavor-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="bg-emoji">🍙</div>
+
+  <p class="eyebrow">Osaka · 大阪 · Onigiri</p>
+
+  <div class="logo-block">
+    <h1>
+      Miki<br>Musubi
+      <span class="sub">手作りおにぎり — authentic &amp; healthy</span>
+    </h1>
+  </div>
+
+  <div class="mission">
+    <p class="mission-label">The Mission — ミッション</p>
+    <p class="mission-text">
+      Opening when we reach 100 followers.
+      <span class="ja">🌸 フォロワー100人でおにぎり屋オープン 🌸</span>
+    </p>
+
+    <div class="progress-numbers">
+      <span>0</span>
+      <span>🎯 100 to open</span>
+      <span>100</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill"></div>
+    </div>
+    <p class="progress-caption">Every follow brings opening day closer</p>
+
+    <a class="ig-link" href="https://www.instagram.com/miki.osaka.onigiri" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      Follow @miki.osaka.onigiri
+    </a>
+  </div>
+</section>
+
+<!-- ── FLAVORS ── -->
+<section class="flavors">
+  <p class="section-eyebrow">Recipe Diary — レシピ日記</p>
+  <h2 class="section-title">What we've been making</h2>
+  <p class="section-sub">A new onigiri every day — follow along to see the full story</p>
+
+  <div class="flavor-grid">
+    <div class="flavor-card">
+      <div class="flavor-icon">🥚</div>
+      <p class="flavor-name">Half Boiled Egg</p>
+      <p class="flavor-desc">Sesame-glazed with a jammy yolk center. Rich, warming, satisfying.</p>
+      <span class="flavor-tag">Day special</span>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🐟</div>
+      <p class="flavor-name">Salmon · Black Sesame · Seaweed</p>
+      <p class="flavor-desc">Flaked salmon with black sesame crunch and a deep nori finish.</p>
+      <span class="flavor-tag">Fan favourite</span>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🌿</div>
+      <p class="flavor-name">Healthy Onigiri</p>
+      <p class="flavor-desc">Clean ingredients, balanced flavors — good for your body, great for your day.</p>
+      <span class="flavor-tag">House style</span>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🧀</div>
+      <p class="flavor-name">Salty &amp; Cheesy</p>
+      <p class="flavor-desc">A bold, indulgent take — salty, melty, completely addictive.</p>
+      <span class="flavor-tag">Day special</span>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🍙</div>
+      <p class="flavor-name">More coming…</p>
+      <p class="flavor-desc">New recipes posted daily on Instagram. What should we make next?</p>
+      <span class="flavor-tag">Stay tuned</span>
+    </div>
+    <div class="flavor-card" style="background:var(--nori);">
+      <div class="flavor-icon">🌸</div>
+      <p class="flavor-name" style="color:var(--salt);">Open at 100 followers</p>
+      <p class="flavor-desc" style="color:rgba(228,220,207,0.6);">Every follow brings us one step closer to opening day.</p>
+      <span class="flavor-tag" style="border-color:var(--miso);color:var(--miso);">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROMISE ── -->
+<section class="promise">
+  <p class="section-eyebrow">Our Approach</p>
+  <h2 class="section-title">Authentic. Healthy. Handmade.</h2>
+  <p>
+    Every onigiri is shaped by hand using quality rice and real ingredients.
+    No shortcuts — just the honest flavors of Osaka home cooking.
+  </p>
+  <div class="pills">
+    <span class="pill">手作り Handmade</span>
+    <span class="pill">大阪 Osaka style</span>
+    <span class="pill">Healthy ingredients</span>
+    <span class="pill">Made fresh daily</span>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Miki Musubi 🍙</div>
+  <div class="footer-copy">
+    <a href="https://www.instagram.com/miki.osaka.onigiri" target="_blank" rel="noopener">@miki.osaka.onigiri</a>
+    &nbsp;·&nbsp; Coming soon · 大阪
+  </div>
+</footer>
+
+</body>
+</html>
